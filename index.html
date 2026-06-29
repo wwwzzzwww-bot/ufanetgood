@@ -1,0 +1,1175 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уфанет — Интернет и Умный дом</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Сброс стилей */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Плавная прокрутка */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        :root {
+            --primary-color: #6C2A8C;
+            --accent-color: #FF9800;
+            --accent-hover: #F57C00;
+            --text-main: #333333;
+            --text-light: #666666;
+            --bg-light: #F4F6F9;
+            --bg-dark: #2C2C2C;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-main);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        /* Шапка */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .phone {
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-login:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .burger-menu {
+            display: none;
+            font-size: 28px;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        /* Кнопки */
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--white);
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-color);
+            color: var(--white);
+        }
+
+        /* Главный экран */
+        .hero {
+            background: linear-gradient(135deg, rgba(108, 42, 140, 0.95) 0%, rgba(156, 77, 204, 0.9) 100%),
+                url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: var(--white);
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .address-check {
+            background: var(--white);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 10px;
+            border-radius: 50px;
+            display: flex;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .address-check input {
+            flex: 1;
+            border: none;
+            padding: 15px 25px;
+            font-size: 16px;
+            border-radius: 50px;
+            outline: none;
+        }
+
+        /* Заголовки секций */
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+        }
+
+        .section-title.light {
+            color: var(--white);
+        }
+
+        /* Тарифы */
+        .tariffs {
+            background-color: var(--bg-light);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .tariff-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tariff-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--accent-color);
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .tariff-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .speed {
+            font-size: 40px;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .features {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .features li {
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .features li i {
+            color: #4CAF50;
+            margin-right: 10px;
+        }
+
+        /* Бизнес */
+        .business {
+            background-color: var(--bg-dark);
+            color: var(--white);
+        }
+
+        .business-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .business-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-color);
+        }
+
+        .business-icon {
+            font-size: 50px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .business-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .business-card p {
+            color: #BBBBBB;
+            margin-bottom: 20px;
+        }
+
+        /* Экосистема */
+        .ecosystem {
+            background-color: var(--white);
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .service-item {
+            background: var(--bg-light);
+            border-radius: 10px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .service-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(108, 42, 140, 0.1);
+        }
+
+        .service-icon {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .service-item h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .service-item p {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .service-link {
+            color: var(--accent-color);
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Акции */
+        .promotions {
+            background-color: var(--bg-light);
+        }
+
+        .promo-card {
+            background: linear-gradient(135deg, #FF9800 0%, #FF5722 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .promo-card.purple {
+            background: linear-gradient(135deg, #6C2A8C 0%, #4A148C 100%);
+        }
+
+        .promo-card h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .promo-card p {
+            font-size: 16px;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        /* О компании */
+        .about {
+            background-color: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .about-item i {
+            font-size: 50px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .about-item h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .about-item p {
+            color: var(--text-light);
+        }
+
+        /* Подвал */
+        footer {
+            background-color: #222;
+            color: #ccc;
+            padding: 50px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 14px;
+        }
+
+        /* Модальные окна */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--white);
+            border-radius: 15px;
+            z-index: 1001;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal.active {
+            display: block;
+        }
+
+        .modal-content {
+            padding: 40px 30px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 32px;
+            cursor: pointer;
+            color: #999;
+            transition: 0.3s;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--primary-color);
+        }
+
+        .modal h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 26px;
+        }
+
+        .modal p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .modal ul {
+            margin-bottom: 25px;
+        }
+
+        .modal ul li {
+            padding: 8px 0;
+            color: var(--text-light);
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal ul li::before {
+            content: "\2713";
+            color: #4CAF50;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Roboto', sans-serif;
+            transition: 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--primary-color);
+        }
+
+        .form-group select {
+            background: white;
+            cursor: pointer;
+        }
+
+        .promo-link-box {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .promo-link-box .link {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+            word-break: break-all;
+        }
+
+        .promo-link-box button {
+            margin-top: 15px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 900px) {
+            .burger-menu {
+                display: block;
+            }
+
+            .contact-info {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                padding: 20px 0;
+                box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .section-padding {
+                padding: 50px 0;
+            }
+
+            .section-title {
+                font-size: 28px;
+                margin-bottom: 30px;
+            }
+
+            .address-check {
+                flex-direction: column;
+                border-radius: 15px;
+            }
+
+            .address-check .btn-primary {
+                border-radius: 15px;
+                margin-top: 10px;
+                width: 100%;
+            }
+
+            .grid-3,
+            .grid-4,
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .promotions .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-top">
+            <a href="#home" class="logo">
+                <i class="fa-solid fa-wifi"></i> Уфанет
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#tariffs">Для дома</a>
+                <a href="#business">Для бизнеса</a>
+                <a href="#ecosystem">Экосистема</a>
+                <a href="#promotions">Акции</a>
+                <a href="#about">О компании</a>
+            </nav>
+
+            <i class="fa-solid fa-bars burger-menu" id="burger"></i>
+
+            <div class="contact-info">
+                <div class="phone">09388</div>
+                <a href="#" class="btn-login"><i class="fa-regular fa-user"></i> Личный кабинет</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Надежный интернет и ТВ в вашем доме</h1>
+                <p>Проверьте возможность подключения прямо сейчас и получите первый месяц в подарок!</p>
+                <div class="address-check">
+                    <input type="text" placeholder="Введите вашу улицу и номер дома...">
+                    <button class="btn-primary">Проверить адрес</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="tariffs" class="tariffs section-padding">
+            <div class="container">
+                <h2 class="section-title">Тарифы для дома</h2>
+                <div class="grid-3">
+                    <div class="tariff-card">
+                        <h3>Интернет в квартиру</h3>
+                        <div class="speed">100 <span style="font-size: 20px;">Мбит/с</span></div>
+                        <p>Стабильный интернет для любых задач</p>
+                        <div class="price">450 руб/мес</div>
+                        <ul class="features">
+                            <li><i class="fa-solid fa-check"></i> Безлимитный трафик</li>
+                            <li><i class="fa-solid fa-check"></i> Бесплатное подключение</li>
+                            <li><i class="fa-solid fa-check"></i> Поддержка 24/7</li>
+                        </ul>
+                        <button class="btn-primary connect-btn" style="width: 100%;">Подключить</button>
+                    </div>
+
+                    <div class="tariff-card" style="border: 2px solid var(--accent-color);">
+                        <div class="badge">ХИТ</div>
+                        <h3>Интернет + ТВ</h3>
+                        <div class="speed">300 <span style="font-size: 20px;">Мбит/с</span></div>
+                        <p>Идеально для всей семьи</p>
+                        <div class="price">650 руб/мес</div>
+                        <ul class="features">
+                            <li><i class="fa-solid fa-check"></i> 240+ цифровых каналов</li>
+                            <li><i class="fa-solid fa-check"></i> Уфанет ТВ (пауза эфира)</li>
+                            <li><i class="fa-solid fa-check"></i> Роутер в аренду</li>
+                        </ul>
+                        <button class="btn-primary connect-btn" style="width: 100%;">Подключить</button>
+                    </div>
+
+                    <div class="tariff-card">
+                        <h3>Максимум</h3>
+                        <div class="speed">700 <span style="font-size: 20px;">Мбит/с</span></div>
+                        <p>Для стриминга и онлайн-игр</p>
+                        <div class="price">890 руб/мес</div>
+                        <ul class="features">
+                            <li><i class="fa-solid fa-check"></i> Максимальная скорость</li>
+                            <li><i class="fa-solid fa-check"></i> Онлайн-кинотеатр</li>
+                            <li><i class="fa-solid fa-check"></i> Приоритетная поддержка</li>
+                        </ul>
+                        <button class="btn-primary connect-btn" style="width: 100%;">Подключить</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="business" class="business section-padding">
+            <div class="container">
+                <h2 class="section-title light">Решения для бизнеса</h2>
+                <div class="grid-3">
+                    <div class="business-card">
+                        <i class="fa-solid fa-building business-icon"></i>
+                        <h3>Интернет в офис</h3>
+                        <p>Симметричный канал связи с гарантированной скоростью и резервированием линий.</p>
+                        <button class="btn-outline business-detail-btn">Подробнее</button>
+                    </div>
+                    <div class="business-card">
+                        <i class="fa-solid fa-video business-icon"></i>
+                        <h3>Видеонаблюдение</h3>
+                        <p>Контроль за сотрудниками и безопасностью периметра с доступом со смартфона.</p>
+                        <button class="btn-outline business-detail-btn">Подробнее</button>
+                    </div>
+                    <div class="business-card">
+                        <i class="fa-solid fa-headset business-icon"></i>
+                        <h3>Виртуальная АТС</h3>
+                        <p>Многоканальные номера, запись разговоров и интеграция с вашей CRM-системой.</p>
+                        <button class="btn-outline business-detail-btn">Подробнее</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ecosystem" class="ecosystem section-padding">
+            <div class="container">
+                <h2 class="section-title">Экосистема умного дома</h2>
+                <div class="grid-4">
+                    <div class="service-item">
+                        <i class="fa-solid fa-door-open service-icon"></i>
+                        <h4>Умный домофон</h4>
+                        <p>Открывайте дверь со смартфона и смотрите, кто пришел.</p>
+                        <a href="#" class="service-link eco-detail-link">Узнать подробнее &rarr;</a>
+                    </div>
+                    <div class="service-item">
+                        <i class="fa-solid fa-camera-retro service-icon"></i>
+                        <h4>Видеонаблюдение двора</h4>
+                        <p>Облачный архив записей и просмотр с любого устройства.</p>
+                        <a href="#" class="service-link eco-detail-link">Узнать подробнее &rarr;</a>
+                    </div>
+                    <div class="service-item">
+                        <i class="fa-solid fa-road-barrier service-icon"></i>
+                        <h4>Умный шлагбаум</h4>
+                        <p>Автоматическое распознавание номеров для въезда.</p>
+                        <a href="#" class="service-link eco-detail-link">Узнать подробнее &rarr;</a>
+                    </div>
+                    <div class="service-item">
+                        <i class="fa-solid fa-network-wired service-icon"></i>
+                        <h4>Wi-Fi системы</h4>
+                        <p>Бесшовное покрытие интернетом в больших домах.</p>
+                        <a href="#" class="service-link eco-detail-link">Узнать подробнее &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="promotions" class="promotions section-padding">
+            <div class="container">
+                <h2 class="section-title">Акции и спецпредложения</h2>
+                <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));">
+                    <div class="promo-card">
+                        <div>
+                            <h3>Приведи друга</h3>
+                            <p>Порекомендуйте нас другу и получите оба по 500 рублей на лицевой счет после его подключения.</p>
+                        </div>
+                        <button class="btn-outline" style="color: white; border-color: white; width: fit-content;" id="refLinkBtn">Получить ссылку</button>
+                    </div>
+                    <div class="promo-card purple">
+                        <div>
+                            <h3>Год интернета</h3>
+                            <p>Оплатите услуги связи за 10 месяцев вперед и получите еще 2 месяца в подарок абсолютно бесплатно.</p>
+                        </div>
+                        <button class="btn-primary" style="background: white; color: var(--primary-color); width: fit-content;" id="yearPromoBtn">Узнать условия</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about section-padding">
+            <div class="container">
+                <h2 class="section-title">Почему выбирают Уфанет</h2>
+                <div class="about-grid">
+                    <div class="about-item">
+                        <i class="fa-solid fa-stopwatch"></i>
+                        <h4>Быстрое подключение</h4>
+                        <p>Подключаем абонентов в день обращения или на следующий день в удобное для вас время.</p>
+                    </div>
+                    <div class="about-item">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <h4>Собственная инфраструктура</h4>
+                        <p>Прямые стыки с крупнейшими магистральными провайдерами для минимального пинга.</p>
+                    </div>
+                    <div class="about-item">
+                        <i class="fa-solid fa-headset"></i>
+                        <h4>Поддержка 24/7</h4>
+                        <p>Живые операторы, а не роботы. Поможем с настройкой роутера и решим любые технические проблемы.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 style="color: var(--accent-color); font-size: 24px;"><i class="fa-solid fa-wifi"></i> Уфанет</h4>
+                    <p style="font-size: 14px; margin-top: 15px;">Друзья всегда с тобой. Надежный провайдер интернета и цифровых услуг.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Услуги</h4>
+                    <ul>
+                        <li><a href="#tariffs">Интернет для дома</a></li>
+                        <li><a href="#business">Интернет для бизнеса</a></li>
+                        <li><a href="#ecosystem">Умный домофон</a></li>
+                        <li><a href="#promotions">Акции</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Помощь</h4>
+                    <ul>
+                        <li><a href="#">Оплата услуг</a></li>
+                        <li><a href="#">Техническая поддержка</a></li>
+                        <li><a href="#">Адреса офисов</a></li>
+                        <li><a href="#">Проверка скорости</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-phone"></i> 09388 (бесплатно)</li>
+                        <li><i class="fa-brands fa-vk"></i> Мы ВКонтакте</li>
+                        <li><i class="fa-brands fa-telegram"></i> Telegram-канал</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 АО «Уфанет». Все права защищены. Сайт разработан в рамках практической работы.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальные окна -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Модальное окно: Подключение -->
+    <div class="modal" id="modal-connect">
+        <div class="modal-content">
+            <span class="modal-close" id="closeModalConnect">&times;</span>
+            <h2>Заявка на подключение</h2>
+            <form id="connect-form">
+                <div class="form-group">
+                    <label>Ваше имя</label>
+                    <input type="text" placeholder="Иван Иванов" required>
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" placeholder="+7 (___) ___-__-__" required>
+                </div>
+                <div class="form-group">
+                    <label>Адрес подключения</label>
+                    <input type="text" placeholder="ул. Примерная, д. 10, кв. 5">
+                </div>
+                <div class="form-group">
+                    <label>Выбранный тариф</label>
+                    <select>
+                        <option>Интернет в квартиру (100 Мбит/с)</option>
+                        <option>Интернет + ТВ (300 Мбит/с)</option>
+                        <option>Максимум (700 Мбит/с)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%">Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Бизнес подробнее -->
+    <div class="modal" id="modal-business">
+        <div class="modal-content">
+            <span class="modal-close" id="closeModalBusiness">&times;</span>
+            <h2 id="modal-business-title">Подробнее об услуге</h2>
+            <p id="modal-business-text"></p>
+            <ul id="modal-business-features"></ul>
+            <button class="btn-primary" id="businessToConnectBtn">Оставить заявку</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Экосистема подробнее -->
+    <div class="modal" id="modal-ecosystem">
+        <div class="modal-content">
+            <span class="modal-close" id="closeModalEco">&times;</span>
+            <h2 id="modal-eco-title">Об услуге</h2>
+            <p id="modal-eco-text"></p>
+            <button class="btn-primary" id="ecoToConnectBtn">Хочу подключить</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Акции -->
+    <div class="modal" id="modal-promo">
+        <div class="modal-content">
+            <span class="modal-close" id="closeModalPromo">&times;</span>
+            <h2 id="modal-promo-title">Акция</h2>
+            <div id="modal-promo-content"></div>
+            <button class="btn-primary" id="closePromoBtn">Понятно</button>
+        </div>
+    </div>
+
+    <script>
+        // DOM-элементы
+        const burger = document.getElementById('burger');
+        const navLinks = document.getElementById('navLinks');
+        const overlay = document.getElementById('overlay');
+
+        const modalConnect = document.getElementById('modal-connect');
+        const modalBusiness = document.getElementById('modal-business');
+        const modalEcosystem = document.getElementById('modal-ecosystem');
+        const modalPromo = document.getElementById('modal-promo');
+
+        // Бургер-меню
+        burger.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+
+        // Закрытие меню при клике на ссылки
+        document.querySelectorAll('.nav-links a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Функции открытия/закрытия модальных окон
+        function openModal(modal) {
+            modal.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modal) {
+            modal.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function closeAllModals() {
+            document.querySelectorAll('.modal').forEach(function(m) {
+                m.classList.remove('active');
+            });
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Закрытие по оверлею
+        overlay.addEventListener('click', closeAllModals);
+
+        // Закрытие по Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeAllModals();
+            }
+        });
+
+        // Кнопки закрытия
+        document.getElementById('closeModalConnect').addEventListener('click', function() { closeModal(modalConnect); });
+        document.getElementById('closeModalBusiness').addEventListener('click', function() { closeModal(modalBusiness); });
+        document.getElementById('closeModalEco').addEventListener('click', function() { closeModal(modalEcosystem); });
+        document.getElementById('closeModalPromo').addEventListener('click', function() { closeModal(modalPromo); });
+        document.getElementById('closePromoBtn').addEventListener('click', function() { closeModal(modalPromo); });
+
+        // --- Кнопки "Подключить" в тарифах ---
+        document.querySelectorAll('.connect-btn').forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                openModal(modalConnect);
+            });
+        });
+
+        // --- Кнопки "Подробнее" в бизнесе ---
+        var businessData = [
+            {
+                title: 'Интернет в офис',
+                text: 'Симметричный канал связи с гарантированной скоростью и резервированием линий.',
+                features: ['Скорость до 1 Гбит/с', 'Статический IP-адрес', 'Резервный канал связи', 'SLA с гарантией 99.9%']
+            },
+            {
+                title: 'Видеонаблюдение',
+                text: 'Контроль за сотрудниками и безопасностью периметра с доступом со смартфона.',
+                features: ['HD и Full HD качество', 'Облачное хранение 30 дней', 'Уведомления о движении', 'Доступ через мобильное приложение']
+            },
+            {
+                title: 'Виртуальная АТС',
+                text: 'Многоканальные номера, запись разговоров и интеграция с вашей CRM-системой.',
+                features: ['Многоканальный номер', 'Голосовое меню (IVR)', 'Запись разговоров', 'Интеграция с CRM']
+            }
+        ];
+
+        document.querySelectorAll('.business-detail-btn').forEach(function(btn, index) {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                var data = businessData[index];
+                document.getElementById('modal-business-title').innerText = data.title;
+                document.getElementById('modal-business-text').innerText = data.text;
+                var featuresList = document.getElementById('modal-business-features');
+                featuresList.innerHTML = '';
+                data.features.forEach(function(f) {
+                    var li = document.createElement('li');
+                    li.textContent = f;
+                    featuresList.appendChild(li);
+                });
+                openModal(modalBusiness);
+            });
+        });
+
+        // Кнопка "Оставить заявку" из бизнес-модалки
+        document.getElementById('businessToConnectBtn').addEventListener('click', function() {
+            closeModal(modalBusiness);
+            openModal(modalConnect);
+        });
+
+        // --- Кнопки "Узнать подробнее" в экосистеме ---
+        document.querySelectorAll('.eco-detail-link').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                var item = link.closest('.service-item');
+                var title = item.querySelector('h4').innerText;
+                var desc = item.querySelector('p').innerText;
+                document.getElementById('modal-eco-title').innerText = title;
+                document.getElementById('modal-eco-text').innerText = desc;
+                openModal(modalEcosystem);
+            });
+        });
+
+        // Кнопка "Хочу подключить" из эко-модалки
+        document.getElementById('ecoToConnectBtn').addEventListener('click', function() {
+            closeModal(modalEcosystem);
+            openModal(modalConnect);
+        });
+
+        // --- Акции ---
+        // Кнопка "Получить ссылку"
+        document.getElementById('refLinkBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('modal-promo-title').innerText = 'Приведи друга';
+            document.getElementById('modal-promo-content').innerHTML =
+                '<p>Ваша персональная реферальная ссылка:</p>' +
+                '<div class="promo-link-box">' +
+                '<div class="link">https://ufanet.ru/ref/ABC123XY</div>' +
+                '<button class="btn-primary" id="copyLinkBtn">Скопировать ссылку</button>' +
+                '</div>' +
+                '<p style="font-size:14px; color:#666;">Отправьте ссылку другу. После его подключения вы оба получите по 500 рублей на счёт.</p>';
+            openModal(modalPromo);
+
+            // Кнопка копирования (добавляем обработчик после вставки HTML)
+            setTimeout(function() {
+                var copyBtn = document.getElementById('copyLinkBtn');
+                if (copyBtn) {
+                    copyBtn.addEventListener('click', function() {
+                        navigator.clipboard.writeText('https://ufanet.ru/ref/ABC123XY');
+                        copyBtn.innerText = 'Скопировано!';
+                        setTimeout(function() { copyBtn.innerText = 'Скопировать ссылку'; }, 2000);
+                    });
+                }
+            }, 100);
+        });
+
+        // Кнопка "Узнать условия"
+        document.getElementById('yearPromoBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('modal-promo-title').innerText = 'Год интернета';
+            document.getElementById('modal-promo-content').innerHTML =
+                '<h4 style="color: var(--primary-color); margin-bottom: 15px;">Условия акции:</h4>' +
+                '<ul style="margin-bottom: 20px;">' +
+                '<li>Акция действует для тарифов от 300 Мбит/с</li>' +
+                '<li>Единовременная оплата за 10 месяцев</li>' +
+                '<li>2 дополнительных месяца — бесплатно</li>' +
+                '<li>Экономия до 16% от стандартной цены</li>' +
+                '<li>Предложение действительно для новых и действующих абонентов</li>' +
+                '</ul>' +
+                '<p style="color: var(--accent-color); font-weight: 500;">Для подключения обратитесь в ближайший офис или оставьте заявку.</p>';
+            openModal(modalPromo);
+        });
+
+        // --- Отправка формы подключения ---
+        document.getElementById('connect-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var form = this;
+            form.innerHTML =
+                '<div style="text-align:center; padding: 30px 0;">' +
+                '<i class="fa-solid fa-circle-check" style="font-size: 60px; color: #4CAF50; margin-bottom: 20px;"></i>' +
+                '<h3 style="color: var(--primary-color);">Спасибо за заявку!</h3>' +
+                '<p>Наш менеджер свяжется с вами в ближайшее время.</p>' +
+                '<button type="button" class="btn-primary" style="margin-top:20px;" id="closeFormBtn">Закрыть</button>' +
+                '</div>';
+
+            document.getElementById('closeFormBtn').addEventListener('click', function() {
+                closeModal(modalConnect);
+                // Восстановление формы для следующего открытия
+                setTimeout(function() {
+                    form.innerHTML =
+                        '<div class="form-group"><label>Ваше имя</label><input type="text" placeholder="Иван Иванов" required></div>' +
+                        '<div class="form-group"><label>Телефон</label><input type="tel" placeholder="+7 (___) ___-__-__" required></div>' +
+                        '<div class="form-group"><label>Адрес подключения</label><input type="text" placeholder="ул. Примерная, д. 10, кв. 5"></div>' +
+                        '<div class="form-group"><label>Выбранный тариф</label><select><option>Интернет в квартиру (100 Мбит/с)</option><option>Интернет + ТВ (300 Мбит/с)</option><option>Максимум (700 Мбит/с)</option></select></div>' +
+                        '<button type="submit" class="btn-primary" style="width:100%">Отправить заявку</button>';
+                }, 500);
+            }, { once: true });
+        });
+    </script>
+
+</body>
+</html>
